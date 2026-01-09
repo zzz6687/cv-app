@@ -1,35 +1,68 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from "react";
+import { GeneralInfoInput } from "./components/generalInfoInput";
+import { EducationalInfoInput } from "./components/educationalInfoInput";
+import { PracticalInfoInput } from "./components/practicalInfoInput";
+import { CvPreview } from "./components/cvpreview";
+import "./App.css";
+
+const generateId = () => {
+  return `id-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+};
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [generalInfo, setGeneralInfo] = useState({
+    name: "Dr. Reagan Ridley",
+    email: "reaganridley@gmail.com",
+    phoneNumber: "+1 800 852 9001",
+  });
+
+  const [education, setEducation] = useState([
+    {
+      id: generateId(),
+      school: "MIT (Massachusetts Institute of Technology)",
+      degree: "Bachelor of Science (B.S.)",
+      year: "2016",
+    },
+  ]);
+
+  const [experience, setExperience] = useState([
+    {
+      id: generateId(),
+      company: "Cognito Inc.",
+      position: "Chief Executive Officer",
+      startDate: "2017",
+      endDate: "2025",
+      responsibilities:
+        "Leading my team, inventing new tech and managing conspiracies",
+    },
+  ]);
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div className="app-container">
+      <div className="input-section">
+        <h1>CV Builder</h1>
+        <GeneralInfoInput info={generalInfo} onChange={setGeneralInfo} />
+        <EducationalInfoInput
+          education={education}
+          onChange={setEducation}
+          generateId={generateId}
+        />
+        <PracticalInfoInput
+          experience={experience}
+          onChange={setExperience}
+          generateId={generateId}
+        />
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
+
+      <div className="preview-section">
+        <CvPreview
+          generalInfo={generalInfo}
+          education={education}
+          experience={experience}
+        />
       </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    </div>
+  );
 }
 
-export default App
+export default App;
